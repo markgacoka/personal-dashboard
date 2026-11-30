@@ -13,6 +13,11 @@ const page = (load: () => Promise<{ default: React.ComponentType }>) => {
   return <Suspense fallback={<PageFallback />}><C /></Suspense>
 }
 
+function ToFlightpad() {
+  location.replace('https://flightpad.io/flights')
+  return <PageFallback />
+}
+
 export const router = createBrowserRouter([
   {
     element: <Shell />,
@@ -23,10 +28,9 @@ export const router = createBrowserRouter([
       { path: 'training/:id', element: page(() => import('@/features/training/ActivityPage')) },
       { path: 'sleep', element: page(() => import('@/features/sleep/SleepPage')) },
       { path: 'flying', element: page(() => import('@/features/flying/LogbookPage')) },
-      { path: 'flying/plan', element: page(() => import('@/features/planner/FlightsPage')) },
-      { path: 'flying/plan/profiles', element: page(() => import('@/features/planner/ProfilesPage')) },
-      { path: 'flying/plan/:id', element: page(() => import('@/features/planner/PlannerPage')) },
-      { path: 'flying/weather', element: <Navigate to="/flying/plan" replace /> },
+      // The flight planner moved to its own product, flightpad.io; old links go there.
+      { path: 'flying/plan/*', element: <ToFlightpad /> },
+      { path: 'flying/weather', element: <ToFlightpad /> },
       { path: 'flying/pilot', element: page(() => import('@/features/flying/PilotPage')) },
       { path: 'flying/pattern/us/:id', element: page(() => import('@/features/pattern/PatternPage')) },
       { path: 'flying/pattern/:scenario?', element: page(() => import('@/features/pattern/PatternPage')) },

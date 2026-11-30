@@ -1,10 +1,16 @@
-import { Battery, Clock, Cloud, HeartPulse, Sunrise, Target, type LucideIcon } from 'lucide-react'
+import { Battery, Clock, Cloud, CloudSun, FileText, HeartPulse, MapPin, Route, Scale, ShieldCheck, Sunrise, Target, type LucideIcon } from 'lucide-react'
 import meridianIcon from './assets/meridian-icon.png'
 import meridianFr970 from './assets/meridian-fr970.png'
 import meridianFenix7 from './assets/meridian-fenix7.png'
 import meridianVenu3 from './assets/meridian-venu3.png'
 import meridianFr265s from './assets/meridian-fr265s.png'
 import meridianEpix from './assets/meridian-epix2pro51mm.png'
+import flightpadIcon from './assets/flightpad-icon.png'
+import flightpadHome from './assets/flightpad-home.jpg'
+import flightpadRoute from './assets/flightpad-route.jpg'
+import flightpadWeather from './assets/flightpad-weather.jpg'
+import flightpadWb from './assets/flightpad-wb.jpg'
+import flightpadNavlog from './assets/flightpad-navlog.jpg'
 
 // Products I've built. One entry per product; the page lays out however many
 // there are. Metrics are a list, so a product shows whichever ones it has:
@@ -82,5 +88,41 @@ export const PRODUCTS: Product[] = [
       { key: 'revenue', label: 'Revenue', value: 0, format: 'usd', source: 'Free' },
     ],
     released: '2026-11-25',
+  },
+  {
+    id: 'flightpad',
+    name: 'Flightpad',
+    kind: 'VFR flight planning · web, iOS and iPadOS in development',
+    status: 'live',
+    summary: 'Plans a VFR flight in one place: route, weather and NOTAMs for the times you fly, weight and balance, performance and a NavLog, checked against your certificate and personal minimums.',
+    icon: flightpadIcon,
+    shape: 'rect',
+    gallery: [
+      { src: flightpadHome, label: 'Home' },
+      { src: flightpadRoute, label: 'Route' },
+      { src: flightpadWeather, label: 'Weather brief' },
+      { src: flightpadWb, label: 'Weight and balance' },
+      { src: flightpadNavlog, label: 'NavLog' },
+    ],
+    links: [
+      { label: 'flightpad.io', href: 'https://flightpad.io' },
+      { label: 'API reference', href: 'https://flightpad.io/docs/' },
+      { label: 'Airport directory', href: 'https://flightpad.io/airports' },
+    ],
+    features: [
+      { icon: Route, title: 'Route and checkpoints', text: 'Airports, navaids, fixes and VFR waypoints, with checkpoints suggested along the line.' },
+      { icon: CloudSun, title: 'Weather for your times', text: 'The TAF or model forecast at each airport for when you are there, with NOTAMs, TFRs and advisories.' },
+      { icon: Scale, title: 'Weight and balance', text: 'Seats, bags and fuel against the aircraft limits, and takeoff and landing distances from the POH.' },
+      { icon: FileText, title: 'NavLog to print', text: 'Courses, headings, times and fuel per leg, with the weight and balance and weather log.' },
+      { icon: ShieldCheck, title: 'Pilot checks', text: 'Certificate, endorsements, medical, currency and personal minimums, with what is left to review.' },
+      { icon: MapPin, title: 'Airport directory', text: 'Every public-use US airport from the FAA, with runways, patterns and frequencies.' },
+    ],
+    facts: [['Platforms', 'Web; iOS and iPadOS in development'], ['Airports', '4,720'], ['Data', 'FAA and NOAA'], ['Sign-in', 'Google, Apple']],
+    metrics: [
+      { key: 'accounts', label: 'Accounts', value: 3, format: 'int', source: 'flightpad.io database', asOf: '2026-11-29' },
+      { key: 'flights', label: 'Flights saved', value: 16, format: 'int', source: 'flightpad.io database', asOf: '2026-11-29' },
+      { key: 'downloads', label: 'App Store downloads', value: null, format: 'int', source: 'App Store (not released)' },
+    ],
+    released: '2026-11-26',
   },
 ]

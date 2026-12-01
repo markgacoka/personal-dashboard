@@ -1,6 +1,10 @@
 networks:
   web:
     name: web
+  # Shared only with Flightpad's database, for the read-only Flightpad DB page
+  # (docs/flightpad-db.md). Created once on the server: docker network create flightpad-admin
+  flightpad-admin:
+    external: true
 
 volumes:
   postgres-data:
@@ -51,6 +55,7 @@ services:
       - /var/www/app/data:/app/data
     networks:
       - web
+      - flightpad-admin
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.app.rule=Host(`gacoka.com`) || Host(`www.gacoka.com`)"

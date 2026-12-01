@@ -72,6 +72,10 @@ assistant (repo `markgacoka/watch-assistant`, its own compose project on the `we
 reads `http://watch-assistant:8000/assistant/v1/log` and `/models` with the read-only `ASSISTANT_LOG_TOKEN` from
 `/var/www/app/.env` (`ASSISTANT_URL` overrides the address). Without the token the routes answer 503.
 
+## Flightpad DB
+
+`/flightpad` is a read-only, Supabase-style view of flightpad.io's database: an overview, the users, table rows, the schema, a SQL editor and connection steps. It uses `api/src/routes/flightpadDb.js` with `FLIGHTPAD_DB_URL` (the role `dashboard_ro`, reached over the `flightpad-admin` Docker network). See `docs/flightpad-db.md`.
+
 ## NICE AIR charges and Hobbs
 
 `services/niceAirPortal.js` signs in to NICE AIR's Paperless141 portal

@@ -16,6 +16,7 @@ import trackRoutes from './routes/tracks.js'
 import niceAirRoutes from './routes/niceAir.js'
 import chessRoutes from './routes/chess.js'
 import assistantRoutes from './routes/assistant.js'
+import flightpadDbRoutes from './routes/flightpadDb.js'
 import financeRoutes, { scheduleFinanceSync } from './routes/finance.js'
 import mailRoutes from './routes/mail.js'
 import { runMigrations } from './db/migrate.js'
@@ -62,7 +63,7 @@ export async function buildApp({ logger = true, background = true, onRoute } = {
   })
 
   // Routes that work without the database (they degrade to external APIs only).
-  for (const routes of [aircraftRoutes, aviationRoutes, trackRoutes, niceAirRoutes, chessRoutes, assistantRoutes,
+  for (const routes of [aircraftRoutes, aviationRoutes, trackRoutes, niceAirRoutes, chessRoutes, assistantRoutes, flightpadDbRoutes,
                         authRoutes, athleteRoutes, activitiesRoutes, statsRoutes]) {
     await fastify.register(routes)
   }

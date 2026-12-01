@@ -1,4 +1,4 @@
-import { Activity, BedDouble, BookOpen, BriefcaseBusiness, Crown, Home, IdCard, Inbox, Landmark, PlaneLanding, PlugZap, UserRound, Watch, type LucideIcon } from 'lucide-react'
+import { Activity, BedDouble, BookOpen, BriefcaseBusiness, Crown, Database, Home, IdCard, Inbox, Landmark, PlaneLanding, PlugZap, UserRound, Watch, type LucideIcon } from 'lucide-react'
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean; keywords?: string }
 export interface NavGroup { label?: string; items: NavItem[] }
@@ -20,6 +20,7 @@ export const NAV: NavGroup[] = [
   ] },
   { label: 'Work', items: [
     { to: '/portfolio', label: 'Portfolio', icon: BriefcaseBusiness, keywords: 'products apps watch face garmin connect iq meridian downloads users revenue' },
+    { to: '/flightpad', label: 'Flightpad DB', icon: Database, keywords: 'flightpad database postgres sql users schema tables supabase requests' },
   ] },
   { label: 'Play', items: [{ to: '/chess', label: 'Chess', icon: Crown, keywords: 'rating games chess.com' }] },
   { label: 'Communicate', items: [

@@ -42,6 +42,7 @@ export const router = createBrowserRouter([
       { path: 'mail/:folder?/:threadId?', element: page(() => import('@/features/mail/MailPage')) },
       { path: 'portfolio', element: page(() => import('@/features/portfolio/PortfolioPage')) },
       { path: 'assistant', element: page(() => import('@/features/assistant/AssistantPage')) },
+      { path: 'flightpad/:tab?', element: page(() => import('@/features/flightpad/FlightpadDbPage')) },
       { path: 'account', element: page(() => import('@/features/account/AccountPage')) },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

@@ -60,7 +60,8 @@ export const PRODUCTS: Product[] = [
     id: 'meridian',
     name: 'Meridian',
     kind: 'Garmin Watch Face',
-    status: 'in-review',
+    // Approved by the Connect IQ team on 2026-11-30.
+    status: 'live',
     summary: 'A black watch face with the time in large digits, plus the weather, wind, heart rate, steps and Body Battery.',
     icon: meridianIcon,
     shape: 'round',

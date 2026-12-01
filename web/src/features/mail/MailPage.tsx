@@ -91,9 +91,9 @@ function AccountSwitcher({ current }: { current: string }) {
   const others = accounts.filter(a => a.address !== current).reduce((n, a) => n + (a.unread || 0), 0)
   return (
     <Menu>
-      <MenuTrigger className="mb-3 flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left ring-1 ring-inset ring-border hover:bg-hover" aria-label={`Mailbox: ${current}. Switch mailbox`}>
+      <MenuTrigger className="mb-3 flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left ring-1 ring-inset ring-border hover:bg-hover" aria-label={`Mailbox: ${current}. Switch mailbox`}>
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-semibold uppercase text-accent">{current[0]}</span>
-        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-fg">{current}</span>{others > 0 && <span className="block text-xs text-fg-3">{others} unread in other mailboxes</span>}</span>
+        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-fg">{current}</span>{others > 0 && <span className="block truncate text-xs text-fg-3">{others} unread elsewhere</span>}</span>
         <ChevronsUpDown className="size-4 shrink-0 text-fg-3" />
       </MenuTrigger>
       <MenuContent align="start" className="w-64">
@@ -113,6 +113,7 @@ function AccountSwitcher({ current }: { current: string }) {
 // ── Folder rail ──────────────────────────────────────────────────────────────
 function Rail({ boot, folder, onPick, onCompose }: { boot: MailBoot; folder: string; onPick: (f: string) => void; onCompose: () => void }) {
   const qc = useQueryClient()
+  const { data: accounts = [] } = useMailAccounts()
   const [adding, setAdding] = useState<'folder' | 'label' | null>(null)
   const [name, setName] = useState('')
   const role = (r: string) => boot.folders.find(f => f.role === r)
@@ -168,7 +169,8 @@ function Rail({ boot, folder, onPick, onCompose }: { boot: MailBoot; folder: str
         {!boot.labels.length && adding !== 'label' && <p className="px-2.5 text-xs text-fg-3">Labels tag conversations across folders.</p>}
       </Section>
       <Link to="/mail/settings" className="mt-5 flex h-8 items-center gap-2.5 rounded-md px-2.5 text-sm text-fg-3 hover:bg-hover hover:text-fg"><Settings className="size-4" />Mail settings</Link>
-      <div className="mt-2 px-2.5 text-xs text-fg-3">{boot.address}</div>
+      {/* With several mailboxes, the switcher at the top already names this one. */}
+      {accounts.length < 2 && <div className="mt-2 truncate px-2.5 text-xs text-fg-3">{boot.address}</div>}
     </div>
   )
 }

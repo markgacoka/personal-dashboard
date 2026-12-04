@@ -42,6 +42,7 @@ export interface Product {
   gallery: { src: string; label: string }[]
   shape?: 'round' | 'rect'
   links: { label: string; href: string }[]
+  connectIq?: string // Connect IQ Store app id: downloads and rating are read from the store
   features: { icon: LucideIcon; title: string; text: string }[]
   facts: [string, string][]
   metrics: ProductMetric[]
@@ -73,6 +74,7 @@ export const PRODUCTS: Product[] = [
       { src: meridianEpix, label: 'epix Pro 51 mm' },
     ],
     links: [{ label: 'Connect IQ Store', href: 'https://apps.garmin.com/apps/a7caecac-a61d-4d86-92e1-f256d694beaa' }],
+    connectIq: 'a7caecac-a61d-4d86-92e1-f256d694beaa',
     features: [
       { icon: Clock, title: 'Time and date', text: 'Large digits in your 12- or 24-hour setting; day and date along the bezel.' },
       { icon: Cloud, title: 'Weather and wind', text: 'Conditions, temperature, wind direction and speed in knots, mph or km/h.' },
@@ -83,7 +85,7 @@ export const PRODUCTS: Product[] = [
     ],
     facts: [['Price', 'Free'], ['Watches', '69 models'], ['Version', '1.0.0'], ['Size', '28 KB'], ['Wind units', 'kt, mph or km/h']],
     metrics: [
-      { key: 'downloads', label: 'Downloads', value: 0, format: 'int', source: 'Connect IQ Store', asOf: '2026-11-25' },
+      { key: 'downloads', label: 'Downloads', value: 1, format: 'int', source: 'Connect IQ Store', asOf: '2026-12-03' },
       { key: 'users', label: 'Active users', value: null, format: 'int' },
       { key: 'rating', label: 'Rating', value: null, format: 'rating', source: 'Connect IQ Store' },
       { key: 'revenue', label: 'Revenue', value: 0, format: 'usd', source: 'Free' },

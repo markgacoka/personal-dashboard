@@ -8,7 +8,8 @@ import { PageHeader, Stat } from '@/components/data/stat'
 import { Sparkline } from '@/components/data/spark'
 import { int, calDate, usd } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { PRODUCTS, STATUS, type MetricFormat, type Product, type ProductMetric } from './products'
+import { STATUS, type MetricFormat, type Product, type ProductMetric } from './products'
+import { useProducts } from './useProducts'
 
 // Portfolio: everything I've built, side by side in a carousel that holds as
 // many as there are, then the selected one in full with its metrics.
@@ -19,13 +20,14 @@ const SUMMABLE: MetricFormat[] = ['int', 'usd']
 
 export default function PortfolioPage() {
   const [params, setParams] = useSearchParams()
-  const sel = PRODUCTS.find(p => p.id === params.get('p')) ?? PRODUCTS[0]
+  const products = useProducts()
+  const sel = products.find(p => p.id === params.get('p')) ?? products[0]
   const pick = (p: Product) => setParams({ p: p.id }, { replace: true })
   return (
     <div>
       <PageHeader title="Portfolio" />
-      {PRODUCTS.length > 1 && <Totals />}
-      <Carousel selected={sel?.id} onPick={pick} />
+      {products.length > 1 && <Totals products={products} />}
+      <Carousel products={products} selected={sel?.id} onPick={pick} />
       {sel && <Detail key={sel.id} p={sel} />}
     </div>
   )
@@ -33,16 +35,16 @@ export default function PortfolioPage() {
 
 // Across every product (shown once there are two or more): how many, how many
 // are live, and each summable metric added up.
-function Totals() {
+function Totals({ products }: { products: Product[] }) {
   const keys = new Map<string, ProductMetric>()
-  for (const p of PRODUCTS) for (const m of p.metrics) if (SUMMABLE.includes(m.format ?? 'int') && !keys.has(m.key)) keys.set(m.key, m)
-  const sum = (k: string) => { const vs = PRODUCTS.flatMap(p => p.metrics.filter(m => m.key === k && m.value != null).map(m => m.value!)); return vs.length ? vs.reduce((a, b) => a + b, 0) : null }
-  const live = PRODUCTS.filter(p => p.status === 'live').length
+  for (const p of products) for (const m of p.metrics) if (SUMMABLE.includes(m.format ?? 'int') && !keys.has(m.key)) keys.set(m.key, m)
+  const sum = (k: string) => { const vs = products.flatMap(p => p.metrics.filter(m => m.key === k && m.value != null).map(m => m.value!)); return vs.length ? vs.reduce((a, b) => a + b, 0) : null }
+  const live = products.filter(p => p.status === 'live').length
   return (
     <Card className="mb-6">
       <CardBody className="grid grid-cols-2 gap-x-6 gap-y-5 pt-5 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:pt-6">
-        <Stat label="Products" value={PRODUCTS.length} />
-        <Stat label="Live" value={live} sub={PRODUCTS.length - live ? `${PRODUCTS.length - live} not yet` : undefined} />
+        <Stat label="Products" value={products.length} />
+        <Stat label="Live" value={live} sub={products.length - live ? `${products.length - live} not yet` : undefined} />
         {[...keys.values()].map(m => <Stat key={m.key} label={m.label} value={fmt(sum(m.key), m.format) ?? '—'} tone={sum(m.key) == null ? 'muted' : undefined} sub={sum(m.key) == null ? 'Not tracked yet' : 'All products'} />)}
       </CardBody>
     </Card>
@@ -50,7 +52,7 @@ function Totals() {
 }
 
 // Product cards in one row that scrolls sideways; arrows page through it when it overflows.
-function Carousel({ selected, onPick }: { selected?: string; onPick: (p: Product) => void }) {
+function Carousel({ products, selected, onPick }: { products: Product[]; selected?: string; onPick: (p: Product) => void }) {
   const track = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState({ start: true, end: true })
   const measure = () => { const t = track.current; if (t) setEdge({ start: t.scrollLeft < 4, end: t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 }) }
@@ -58,14 +60,14 @@ function Carousel({ selected, onPick }: { selected?: string; onPick: (p: Product
   const page = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.9, behavior: 'smooth' })
   const key = (e: React.KeyboardEvent, i: number) => {
     const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1
-    if (j < 0 || j >= PRODUCTS.length) return
-    e.preventDefault(); onPick(PRODUCTS[j])
+    if (j < 0 || j >= products.length) return
+    e.preventDefault(); onPick(products[j])
     track.current?.querySelectorAll<HTMLElement>('[data-card]')[j]?.focus()
   }
   return (
     <section aria-label="Products" className="mb-6">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-base font-medium tracking-[-0.011em] text-fg">Products <span className="num font-normal text-fg-3">{PRODUCTS.length} · {PRODUCTS.filter(p => p.status === 'live').length} live</span></h2>
+        <h2 className="text-base font-medium tracking-[-0.011em] text-fg">Products <span className="num font-normal text-fg-3">{products.length} · {products.filter(p => p.status === 'live').length} live</span></h2>
         {!(edge.start && edge.end) && (
           <div className="flex gap-1">
             <Button variant="ghost" size="icon-sm" aria-label="Previous products" disabled={edge.start} onClick={() => page(-1)}><ChevronLeft /></Button>
@@ -75,7 +77,7 @@ function Carousel({ selected, onPick }: { selected?: string; onPick: (p: Product
       </div>
       <div ref={track} onScroll={measure} role="listbox" aria-label="Products" aria-orientation="horizontal"
         className="scrollbar-none -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-1">
-        {PRODUCTS.map((p, i) => <ProductCard key={p.id} p={p} on={p.id === selected} onPick={() => onPick(p)} onKey={e => key(e, i)} />)}
+        {products.map((p, i) => <ProductCard key={p.id} p={p} on={p.id === selected} onPick={() => onPick(p)} onKey={e => key(e, i)} />)}
       </div>
     </section>
   )

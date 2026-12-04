@@ -111,7 +111,11 @@ gallery, features, facts, links and a `metrics` list); images live beside it
 in `assets/`. The page shows a totals strip once there are two or more
 products, a sideways carousel of product cards, and the selected product
 (`?p=<id>`) with its metrics. A metric with `value: null` reads "Not tracked
-yet"; `series` draws a trend line; live sources can be merged in by `key`.
+yet"; `series` draws a trend line. Live numbers merge in by `key`
+(`useProducts.ts`): a product with `connectIq` (its store app id) gets downloads
+and rating from `GET /api/portfolio/connect-iq/:appId`, which reads the Connect
+IQ Store's public app API (`downloadCount`, `averageRating`, `reviewCount`) and
+caches it for an hour; the typed-in values show until it answers.
 
 ## Mail
 

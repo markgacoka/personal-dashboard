@@ -124,8 +124,8 @@ export const PRODUCTS: Product[] = [
     ],
     facts: [['Platforms', 'Web; iOS and iPadOS in development'], ['Airports', '4,720'], ['Data', 'FAA and NOAA'], ['Sign-in', 'Google, Apple']],
     metrics: [
-      { key: 'accounts', label: 'Accounts', value: 3, format: 'int', source: 'flightpad.io database', asOf: '2026-11-29' },
-      { key: 'flights', label: 'Flights saved', value: 16, format: 'int', source: 'flightpad.io database', asOf: '2026-11-29' },
+      { key: 'accounts', label: 'Accounts', value: 4, format: 'int', source: 'flightpad.io database', asOf: '2026-12-10' },
+      { key: 'flights', label: 'Flights saved', value: 4, format: 'int', source: 'flightpad.io database', asOf: '2026-12-10' },
       { key: 'downloads', label: 'App Store downloads', value: null, format: 'int', source: 'App Store (not released)' },
     ],
     released: '2026-11-26',

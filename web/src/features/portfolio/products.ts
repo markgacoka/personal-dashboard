@@ -16,7 +16,7 @@ import flightpadNavlog from './assets/flightpad-navlog.jpg'
 // there are. Metrics are a list, so a product shows whichever ones it has:
 // a value of null reads "Not tracked yet", and a series draws a sparkline.
 // When a metric comes from a live source later (store stats, an API), put the
-// source in `source` and merge the fetched value in by `key` (usePortfolio).
+// source in `source` and merge the fetched value in by `key` (useProducts.ts).
 
 export type ProductStatus = 'building' | 'in-review' | 'live' | 'retired'
 export type MetricFormat = 'int' | 'usd' | 'rating' | 'percent'
@@ -43,6 +43,7 @@ export interface Product {
   shape?: 'round' | 'rect'
   links: { label: string; href: string }[]
   connectIq?: string // Connect IQ Store app id: downloads and rating are read from the store
+  flightpadDb?: boolean // accounts and flights are read from flightpad.io's database (the Flightpad DB page's query)
   features: { icon: LucideIcon; title: string; text: string }[]
   facts: [string, string][]
   metrics: ProductMetric[]
@@ -100,6 +101,7 @@ export const PRODUCTS: Product[] = [
     summary: 'Plans a VFR flight in one place: route, weather and NOTAMs for the times you fly, weight and balance, performance and a NavLog, checked against your certificate and personal minimums.',
     icon: flightpadIcon,
     shape: 'rect',
+    flightpadDb: true,
     gallery: [
       { src: flightpadHome, label: 'Home' },
       { src: flightpadRoute, label: 'Route' },

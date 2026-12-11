@@ -10,6 +10,7 @@ import { EmptyState, Kbd, Segmented, Skeleton } from '@/components/ui/misc'
 import { DL, PageHeader, Stat } from '@/components/data/stat'
 import { ApiError, get, post } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { overviewQuery, type Overview, type Where } from './overview'
 
 // flightpad.io's database, read-only: what Supabase's dashboard shows, cut to
 // what matters for a small product: users, flights and API traffic, every
@@ -21,16 +22,6 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'schema', label: 'Schema' }, { value: 'sql', label: 'SQL' }, { value: 'connect', label: 'Connect' },
 ]
 
-interface Where { host: string; port: number; database: string; user: string }
-interface Overview {
-  where: Where
-  counts: { users: number; users7: number; users30: number; flights: number; active7: number; requests24: number; requests7: number; errors7: number; token7: number }
-  info: { bytes: number; version: string; uptime: string; connections: number; max_connections: number }
-  signups: { day: string; n: number }[]
-  requests: { day: string; web: number; app: number; token: number; errors: number }[]
-  tables: { name: string; rows: number; bytes: number }[]
-  routes: { route: string; n: number; ms: number; errors: number }[]
-}
 interface User { id: string; email: string; name: string | null; verified: boolean; joined: string; sign_in: string; flights: number; aircraft: number; last_request: string | null; requests30: number; credits: number }
 interface Field { name: string; type: string }
 interface Rows { name: string; fields: Field[]; rows: Record<string, unknown>[]; total: number; limit: number; offset: number; order: string | null; dir: 'asc' | 'desc' }
@@ -50,7 +41,7 @@ export default function FlightpadDbPage() {
   const { tab: raw } = useParams()
   const navigate = useNavigate()
   const tab = (TABS.some(t => t.value === raw) ? raw : 'overview') as Tab
-  const overview = useQuery({ queryKey: ['fpdb', 'overview'], queryFn: () => get<Overview>('/api/flightpad-db/overview'), refetchInterval: 60_000, retry: false })
+  const overview = useQuery(overviewQuery)
   const off = overview.error instanceof ApiError && overview.error.status === 503
 
   return (

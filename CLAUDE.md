@@ -115,7 +115,11 @@ yet"; `series` draws a trend line. Live numbers merge in by `key`
 (`useProducts.ts`): a product with `connectIq` (its store app id) gets downloads
 and rating from `GET /api/portfolio/connect-iq/:appId`, which reads the Connect
 IQ Store's public app API (`downloadCount`, `averageRating`, `reviewCount`) and
-caches it for an hour; the typed-in values show until it answers.
+caches it for an hour. A product with `flightpadDb` (Flightpad) gets accounts
+and flights from the Flightpad DB page's own query
+(`web/src/features/flightpad/overview.ts`, `GET /api/flightpad-db/overview`,
+refreshed every minute), so the two pages share one cached result and never
+differ. The typed-in values show until a source answers.
 
 ## Mail
 
